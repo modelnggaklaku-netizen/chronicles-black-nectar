@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0a">
+  <meta name="description" content="Ikuti ekspedisi seduh lintas benua bersama Grand Kaffe Guild.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Chronicles of the Black Nectar · Grand Kaffe Guild</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #100d0a;
+      --panel: #1b1510;
+      --panel-light: #241b13;
+      --gold: #e2b765;
+      --gold-dim: #ae8140;
+      --cream: #f2e7d2;
+      --muted: #bcad95;
+      --green: #83c6a4;
+      font-family: system-ui, sans-serif;
+      color: var(--cream);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 18% 0%, #63351235, transparent 38rem),
+        radial-gradient(ellipse at 90% 30%, #ae81401c, transparent 36rem),
+        var(--ink);
+    }
+    button { font: inherit; }
+    button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #f4d28d;
+      outline-offset: 3px;
+    }
+    .display, .story { font-family: Georgia, serif; }
+    .shell { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 3;
+      background: #100d0af2; border-bottom: 1px solid #e2b76535;
+      backdrop-filter: blur(12px);
+    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0 .65rem; }
+    .brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+    .sigil { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border: 1px solid #e2b76566; border-radius: 1rem; color: var(--gold); font-size: 1.4rem; flex: none; }
+    h1 { margin: 0; font-size: clamp(.77rem, 2vw, 1.08rem); letter-spacing: .12em; color: var(--gold); }
+    .subtitle { margin: .2rem 0 0; color: var(--muted); font-size: .72rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }
+    button { cursor: pointer; }
+    .quiet, .primary, .option {
+      border: 1px solid #e2b76555; border-radius: .75rem; transition: background .16s, border-color .16s, transform .16s;
+    }
+    .quiet { padding: .6rem .8rem; color: var(--cream); background: #211a13; font-size: .8rem; }
+    .quiet:hover, .option:hover { border-color: var(--gold); background: #332518; }
+    .primary { padding: .8rem 1.25rem; color: #1a1208; background: linear-gradient(135deg, #f0cb7b, #b88132); font-weight: 600; }
+    .primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    button:disabled { opacity: .48; cursor: not-allowed; }
+    .progress-info { display: flex; justify-content: space-between; gap: 1rem; padding: 0 0 .5rem; color: var(--muted); font-size: .72rem; }
+    progress { display: block; width: 100%; height: .35rem; margin-bottom: .7rem; accent-color: var(--gold); }
+    main { padding: 2rem 0 4rem; }
+    .panel { border: 1px solid #e2b7653f; border-radius: 1rem; background: linear-gradient(150deg, #241b14f5, #15110df7); box-shadow: 0 18px 45px #0007; }
+    .intro { max-width: 850px; margin: 2rem auto; padding: clamp(1.4rem, 5vw, 3.25rem); text-align: center; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; }
+    .intro h2 { margin: .6rem 0; font-size: clamp(2rem, 7vw, 4rem); }
+    .intro .story { max-width: 40rem; margin: 0 auto; color: #ead9b9; font-size: clamp(1.2rem, 3.5vw, 1.65rem); }
+    .intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 2rem 0; text-align: left; }
+    .intro-grid article, .ledger, .result, .option { border: 1px solid #e2b7652d; border-radius: .8rem; background: #100d0ab0; padding: 1rem; }
+    .intro-grid h3 { margin: 0 0 .45rem; color: var(--gold); font: 600 .85rem Georgia, serif; }
+    .intro-grid p { margin: 0; color: #d3c7b5; font-size: .8rem; line-height: 1.6; }
+    .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
+    .game { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(230px, .85fr); gap: 1.2rem; align-items: start; }
+    .column { display: grid; gap: 1.2rem; }
+    .pad { padding: clamp(1rem, 3vw, 1.5rem); }
+    .stagehead { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2b76535; }
+    .stagehead h2 { margin: .35rem 0 0; font-size: clamp(1.1rem, 3vw, 1.55rem); }
+    .tag { align-self: center; border: 1px solid #e2b76555; border-radius: 2rem; padding: .4rem .7rem; color: var(--gold); font-size: .72rem; text-align: center; }
+    .lore { color: #ded4c5; line-height: 1.7; font-size: 1rem; }
+    .dialogue { padding: 1rem; border: 1px solid #e2b76535; border-radius: .8rem; background: #100d0a; }
+    .speaker { margin: 0 0 .4rem; color: var(--gold); font: 600 .8rem Georgia, serif; }
+    .line { margin: 0 0 .8rem; color: #f1e4ce; font: italic 1.2rem Georgia, serif; }
+    .choices, .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .option { color: var(--cream); text-align: left; font-size: .8rem; line-height: 1.45; }
+    .option[aria-pressed="true"] { border-color: var(--gold); background: #74481655; box-shadow: 0 0 0 1px #e2b76544; }
+    .section-label { margin: 0 0 .55rem; color: var(--gold); font-size: .72rem; letter-spacing: .08em; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: end; }
+    .vessel-caption { margin: .7rem 0 0; text-align: center; color: var(--muted); font: .8rem Georgia, serif; }
+    .cup { display: grid; place-items: center; min-height: 110px; margin-bottom: 1rem; border: 1px solid #e2b7652d; border-radius: .8rem; background: radial-gradient(ellipse, #78401544, transparent 70%); color: var(--gold); font-size: 3rem; }
+    .timing { height: 2rem; position: relative; overflow: hidden; border: 1px solid #e2b76566; border-radius: 2rem; background: linear-gradient(90deg, #211710, #372516, #211710); }
+    .zone { position: absolute; inset: 0 auto 0 38%; width: 24%; background: #83c6a444; border-inline: 1px solid #83c6a4; }
+    .marker { position: absolute; inset: -2px auto -2px 10%; width: 7px; border-radius: 1rem; background: #fff1cd; box-shadow: 0 0 12px #f4ca6b; }
+    .timing-label { display: flex; justify-content: space-between; gap: .7rem; margin: 1.25rem 0 .5rem; color: var(--muted); font-size: .72rem; }
+    .result { margin-top: 1rem; }
+    .result h3 { margin: 0 0 .35rem; color: var(--gold); font: 600 .9rem Georgia, serif; }
+    .result p { margin: 0; color: #d7cbbc; font-size: .8rem; line-height: 1.5; }
+    .ledger h2 { margin: 0 0 1rem; color: var(--gold); font: 600 .95rem Georgia, serif; }
+    .metric { margin: .9rem 0; }
+    .metric-top { display: flex; justify-content: space-between; color: #d7cbbc; font-size: .77rem; }
+    .track { height: .45rem; margin-top: .35rem; overflow: hidden; border-radius: 1rem; background: #0c0a08; }
+    .fill { height: 100%; width: 0; background: linear-gradient(90deg, #9e6d2e, #f0c978); transition: width .3s; }
+    .total { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; padding: .8rem; border-radius: .7rem; background: #0c0a08; color: var(--gold); }
+    .total strong { font: 1.5rem Georgia, serif; }
+    .finale { max-width: 850px; margin: 2rem auto; padding: clamp(1.2rem, 5vw, 3rem); text-align: center; }
+    .finale h2 { color: var(--gold); font-size: clamp(1.6rem, 5vw, 2.8rem); }
+    .final-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 1.5rem 0; text-align: left; }
+    .hidden { display: none !important; }
+    .modal { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 1rem; background: #050403d9; }
+    .modal-card { width: min(720px, 100%); max-height: 85vh; overflow: auto; padding: 1.3rem; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .codex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: 1rem; }
+    .toast { position: fixed; z-index: 6; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: .7rem 1rem; border: 1px solid #e2b76577; border-radius: .8rem; background: #241b13; color: var(--cream); box-shadow: 0 8px 25px #0009; }
+    @media (max-width: 760px) {
+      .game { grid-template-columns: 1fr; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .ledger { order: -1; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 1rem, 1120px); }
+      .topbar { align-items: flex-start; }
+      .actions { gap: .35rem; }
+      .quiet { padding: .5rem .55rem; font-size: .72rem; }
+      .subtitle { max-width: 14rem; }
+      .controls { grid-template-columns: 1fr; }
+      .choices, .options, .final-list, .codex-grid { grid-template-columns: 1fr; }
+      main { padding-top: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="sigil" aria-hidden="true">♨</div>
+          <div>
+            <h1 class="display">CHRONICLES OF THE BLACK NECTAR</h1>
+            <p class="subtitle">Grand Kaffe Guild · Ekspedisi Kāphīśilpin</p>
+          </div>
+        </div>
+        <nav class="actions" aria-label="Kontrol ekspedisi">
+          <button class="quiet" id="codexButton" type="button">Buku Catatan <span id="codexCount">0/6</span></button>
+          <button class="quiet" id="audioButton" type="button" aria-pressed="false">Audio: Mati</button>
+          <button class="quiet" id="restartButton" type="button">Ulangi</button>
+        </nav>
+      </div>
+      <div class="progress-info"><span id="breadcrumb">Babak 0 dari 6 · Gerbang Obsidia</span><span id="headerScore">Resonansi Guild: 0</span></div>
+      <progress id="progress" max="6" value="0" aria-label="Progres ekspedisi"></progress>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="panel intro" id="intro">
+      <p class="eyebrow display">Ekspedisi Lintas Benua · The Global Pot</p>
+      <h2 class="display">Grand Kaffe Guild</h2>
+      <p class="story">“Satu skala tak pernah diciptakan untuk menilai setiap api. Ikuti Mahalkemis Giorno dan para peracik menafsirkan warisan seduhan dunia.”</p>
+      <div class="intro-grid">
+        <article><h3>Enam Babak</h3><p>Dari Sifon Yirgacheffe dan Qahwa hingga Mazagran, espresso, Kokkaffe, Phin Drip, dan Kopi Joss.</p></article>
+        <article><h3>Ritual & Presisi</h3><p>Pilih bejana dan profil, lalu kunci momentum ekstraksi di zona resonansi kuningan.</p></article>
+        <article><h3>Ledger Sensorik</h3><p>Catat aroma, keasaman, bodi, kejernihan, dan resonansi dari cangkir ke cangkir.</p></article>
+      </div>
+      <div class="button-row">
+        <button class="primary display" id="startButton" type="button">Mulai Ekspedisi</button>
+        <button class="quiet" id="introCodex" type="button">Lihat Buku Catatan Lapangan</button>
+      </div>
+    </section>
+
+    <section class="game hidden" id="game" aria-label="Ekspedisi aktif">
+      <div class="column">
+        <section class="panel pad">
+          <div class="stagehead">
+            <div><span class="eyebrow" id="region"></span><h2 class="display" id="stageTitle"></h2></div>
+            <span class="tag" id="tradition"></span>
+          </div>
+          <p class="lore story" id="lore"></p>
+          <div class="dialogue" aria-live="polite">
+            <p class="speaker" id="speaker"></p>
+            <p class="line" id="line"></p>
+            <div class="choices" id="choices" aria-label="Pilih respons"></div>
+          </div>
+        </section>
+        <section class="panel pad">
+          <h2 class="display" style="font-size:1rem;color:var(--gold);margin-top:0">Meja Alkemia & Ekstraksi</h2>
+          <div class="controls">
+            <div>
+              <p class="section-label">1. Pilih bejana</p>
+              <div class="cup" aria-hidden="true">☕</div>
+              <p class="vessel-caption" id="vesselCaption"></p>
+              <div class="options" id="vessels"></div>
+            </div>
+            <div>
+              <p class="section-label">2. Profil gilingan & termal</p>
+              <div class="options" id="profiles"></div>
+            </div>
+          </div>
+          <p class="timing-label"><span>3. Momentum ekstraksi</span><span id="status" role="status">Siap dikunci</span></p>
+          <div class="timing" role="img" aria-label="Penanda bergerak; kunci saat masuk zona hijau"><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div>
+          <div class="timing-label"><span>Tekan Kunci saat penanda masuk zona emas (atau tekan Spasi)</span></div>
+          <div class="button-row" style="justify-content:flex-start">
+            <button class="primary" id="lockButton" type="button">Kunci Ekstraksi</button>
+            <button class="quiet hidden" id="retuneButton" type="button">Seduh Ulang</button>
+            <button class="quiet hidden" id="nextButton" type="button">Lanjut →</button>
+          </div>
+          <div class="result hidden" id="result" aria-live="polite"><h3 id="resultTitle"></h3><p id="resultText"></p></div>
+        </section>
+      </div>
+      <aside class="ledger panel pad" aria-label="Ledger sensorik langsung">
+        <h2>Cupping Ledger Langsung</h2>
+        <div id="metrics"></div>
+        <div class="total"><span><small>Total Resonansi</small><br><span id="rank">Inisiasi Murid</span></span><strong id="score">0</strong></div>
+      </aside>
+    </section>
+    <section class="panel finale hidden" id="finale">
+      <p class="eyebrow display">Babak X · The Unbroken Ledger</p>
+      <h2 class="display" id="finalRank"></h2>
+      <p class="story">“Penerjemahan tetap hidup—dari bara ke kaca, dari ingatan ke manuskrip.”</p>
+      <div class="intro-grid">
+        <article><h3>Total Resonansi</h3><p id="finalScore"></p></article>
+        <article><h3>Tradisi Tercatat</h3><p id="finalCount"></p></article>
+        <article><h3>Rata-rata SCA</h3><p id="finalAverage"></p></article>
+      </div>
+      <div class="final-list" id="finalList"></div>
+      <div class="button-row"><button class="primary" id="replayButton" type="button">Mulai Ekspedisi Baru</button><button class="quiet" id="finalCodex" type="button">Buku Catatan Lengkap</button></div>
+    </section>
+  </main>
+  <div class="modal hidden" id="codexModal" role="dialog" aria-modal="true" aria-labelledby="codexTitle" aria-hidden="true">
+    <section class="panel modal-card">
+      <div class="modal-head"><div><h2 id="codexTitle" class="display" style="color:var(--gold);font-size:1.1rem">Buku Catatan Lapangan</h2><p class="subtitle">Arsip tradisi dan catatan alkimia yang telah dibuka</p></div><button class="quiet" id="closeCodex" type="button">Tutup</button></div>
+      <div class="codex-grid" id="codexEntries"></div>
+    </section>
+  </div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const stages = [
+      { region:"Afrika Timur · Yirgacheffe", title:"Babak I: Ritual Biji yang Tenggelam", tradition:"Jebena Buna & Sifon 93°C", lore:"Di ruang obsidia, Mahalkemis Giorno menakar air mata air untuk memecah krustasi Yirgacheffe Natural.", speaker:"Mahalkemis Giorno", line:"“Mekarnya menyingkap melati liar, kakao panggang, dan bergamot.”", notes:"Melati liar, bergamot, dan kakao gelap berpadu dengan kejelasan seduhan presisi.", choices:["Catat sebagai standar kemurnian Guild","Tanya apakah api lain bisa menandinginya"], vessels:[["Sifon Kaca Guild",[.8,.7,.5,.7]],["Jebena Tanah Liat",[.5,.4,.8,.4]],["Kendi Tembaga",[.4,.6,.4,.4]]], profiles:[["93°C · Bloom Tenang",36,64,[.7,.6,.2,.3]],["96°C · Pusaran Cepat",22,46,[.3,.4,.6,.2]],["89°C · Lembut Kristal",54,78,[.4,.2,.2,.8]]] },
+      { region:"MENA · Pasir & Rempah", title:"Babak II: Ambang Pasir & Za’faran", tradition:"Qahwa & Türk Kahvesi", lore:"Penjaga Tariq menggeser cezve ke dalam pasir panas sementara dallah menuang emas cair ke finjān.", speaker:"Penjaga Tariq", line:"“Jarang ada yang bertanya apa yang diingat bejana.”", notes:"Suspensi mikro Türk Kahvesi dan lift aromatik Qahwa menutup perdebatan filter lama.", choices:["Terima endapan halus sebagai struktur","Fokus pada aroma kapulaga & safron"], vessels:[["Dallah & Finjān",[.9,.5,.3,.5]],["Cezve Pasir Panas",[.5,.3,.9,.4]],["Sifon (Uji Banding)",[.2,.3,.2,.6]]], profiles:[["Angkat Busa Tepat",40,66,[.6,.2,.7,.3]],["Seduh Rempah Lambat",28,54,[.8,.2,.2,.4]],["Didih Agresif",62,84,[.2,.3,.5,.1]]] },
+      { region:"Maghreb · Pesisir Mediterania", title:"Babak III: Gelas Garnisun Mazagran", tradition:"Mazagran · Es & Sitrun", lore:"Konsentrat pekat di atas es dan kulit jeruk membawa bayangan awal kopi dingin lintas laut.", speaker:"Sang Murid", line:"“Kejutan dingin menajamkan sangrai tanpa krim. Apakah ini pengenceran?”", notes:"Kontras termal menyegarkan langit-langit dan menjaga karakter sangrai tetap tajam.", choices:["Bukan—ini kesegaran berstruktur","Perkuat rasio konsentrat sitrun"], vessels:[["Gelas Tinggi Garnisun",[.2,.9,.2,.7]],["Kendi Pendingin",[.5,.3,.4,.6]],["Jebena Hangat",[.2,.2,.5,.2]]], profiles:[["Kejut Es + Kulit Jeruk",34,62,[.2,.8,.1,.6]],["Ekstrak Pekat Lambat",48,72,[.5,.2,.6,.2]],["Es Berlebih",18,40,[.1,.2,.2,.4]]] },
+      { region:"Eropa Selatan · Selat Besi & Krema", title:"Babak IV: Tekanan & Mahkota Krema", tradition:"Espresso & Moka", lore:"Seorang peracik menarik tuas hingga tetes kemerahan menyatu menjadi krema. Tak ada pasir untuk menyembunyikan channeling.", speaker:"Kāphīśilpin", line:"“Tekanan adalah bahasa lain dari kesabaran.”", notes:"Presisi ekstraksi membuktikan disiplin sang peracik.", choices:["Puji presisi distribusi bubuk","Bandingkan transisi panas Moka"], vessels:[["Tuas Tekanan 9-Bar",[.3,.4,.8,.7]],["Moka Oktagonal",[.6,.2,.7,.4]],["Cezve (Uji Silt)",[.4,.4,.3,.2]]], profiles:[["Gilingan Halus · 28 Detik",42,65,[.2,.1,.8,.7]],["Api Kecil · Transisi Moka",30,56,[.6,.2,.6,.3]],["Tekanan Liar",65,86,[.1,.5,.3,.2]]] },
+      { region:"Eropa Utara & Tengah · Wina & Nordik", title:"Babak V: Ketel Pinus & Cermin Kaca", tradition:"Kokkaffe & Wiener Melange", lore:"Dari api terbuka Kaffepaus hingga nampan perak Wiener Melange, waktu menjadi jeda komunal dan arsitektur busa susu.", speaker:"Mahalkemis Giorno", line:"“Guild yang hanya memahkotai ekstraksi puncak lupa mengapa manusia berkumpul.”", notes:"Keharmonisan susu-sangrai dan ketenangan ketel membuktikan ritual adalah bagian dari rasa.", choices:["Catat ritme jeda sebagai variabel rasa","Uji sedimentasi air dingin Kokkaffe"], vessels:[["Ketel Api Terbuka",[.3,.2,.8,.5]],["Cangkir Perak Melange",[.7,.3,.3,.8]],["Moka Rumahan",[.3,.4,.5,.4]]], profiles:[["Siram Air Dingin · Tenang",35,62,[.2,.1,.6,.8]],["Lapisan Busa Seimbang",45,70,[.7,.1,.3,.6]],["Tuang Terburu",15,35,[.1,.3,.2,.2]]] },
+      { region:"Amerika & Asia-Pasifik · Cakrawala Akhir", title:"Babak VI: Tanah Liat, Bara & Kain", tradition:"Café de Olla · Phin · Kopi Joss", lore:"Dari piloncillo dan kayu manis hingga tetesan Phin dan bara menyala dalam Kopi Joss—semua samudra menjawab Guild.", speaker:"Kāphīśilpin Nusantara", line:"“Di sini bara bukan di luar gelas. Kejutan panas menenangkan pahit dalam sekejap.”", notes:"Kontras tekstur dan keberanian termal menutup ekspedisi enam benua dengan utuh.", choices:["Satukan warisan ke dalam Atlas Global","Hormati adaptasi sebagai kesinambungan"], vessels:[["Olla Tanah Liat & Bara",[.8,.2,.9,.4]],["Phin Kuningan",[.3,.2,.7,.7]],["Saringan Kain Nanyang",[.2,.1,.85,.65]]], profiles:[["Celup Bara Presisi",38,65,[.2,.1,.9,.7]],["Tetes Lambat + Susu",28,56,[.8,.1,.7,.3]],["Ko-Ekstraksi Piloncillo",52,78,[.75,.5,.2,.2]]] }
+    ];
+    const metricNames = ["Aroma","Keasaman","Bodi","Kejernihan"];
+    const state = { index:0, selectedChoice:-1, vessel:0, profile:0, pos:12, direction:1, running:false, records:[], points:0, metrics:[0,0,0,0], audio:false };
+    const $ = id => document.getElementById(id);
+    let audioContext = null;
+    const rank = score => score >= 540 ? "Mahaguru Kāphīśilpin" : score >= 450 ? "Alkemis Nektar Hitam" : score >= 350 ? "Penjaga Ledger Agung" : score >= 220 ? "Pengembara Ekstraksi" : "Inisiasi Murid";
+    function say(text) { const box=$("toast"); box.textContent=text; box.classList.remove("hidden"); clearTimeout(say.timer); say.timer=setTimeout(()=>box.classList.add("hidden"),2200); }
+    function chime(frequency=528) {
+      if(!state.audio) return;
+      const AudioContext=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContext) { say("Audio tidak didukung browser ini."); return; }
+      audioContext ||= new AudioContext();
+      if(audioContext.state==="suspended") audioContext.resume();
+      const oscillator=audioContext.createOscillator(), gain=audioContext.createGain();
+      const now=audioContext.currentTime;
+      oscillator.type="sine"; oscillator.frequency.setValueAtTime(frequency,now);
+      gain.gain.setValueAtTime(.0001,now); gain.gain.exponentialRampToValueAtTime(.045,now+.02); gain.gain.exponentialRampToValueAtTime(.0001,now+.4);
+      oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(now); oscillator.stop(now+.42);
+    }
+    function updateLedger() {
+      $("codexCount").textContent=`${state.records.length}/6`;
+      $("headerScore").textContent=`Resonansi Guild: ${state.points}`;
+      $("score").textContent=state.points;
+      $("rank").textContent=rank(state.points);
+      $("progress").value=state.records.length;
+      $("breadcrumb").textContent=state.running ? `Babak ${state.index+1} dari 6 · ${stages[state.index].region}` : "Babak 0 dari 6 · Gerbang Obsidia";
+      $("metrics").innerHTML=metricNames.map((name,i)=>`<div class="metric"><div class="metric-top"><span>${name}</span><span>${state.metrics[i].toFixed(1)}</span></div><div class="track"><div class="fill" style="width:${Math.min(100,state.metrics[i]/9.75*100)}%"></div></div></div>`).join("");
+    }
+    function makeOption(label, group, index, selected, handler) {
+      const button=document.createElement("button");
+      button.type="button"; button.className="option"; button.textContent=label;
+      button.setAttribute("aria-pressed",String(index===selected));
+      button.addEventListener("click",()=>handler(index));
+      group.appendChild(button);
+      return button;
+    }
+    function render() {
+      const s=stages[state.index]; state.selectedChoice=-1; state.vessel=0; state.profile=0;
+      $("region").textContent=s.region; $("stageTitle").textContent=s.title; $("tradition").textContent=s.tradition;
+      $("lore").textContent=s.lore; $("speaker").textContent=s.speaker; $("line").textContent=s.line;
+      $("choices").replaceChildren();
+      s.choices.forEach((text,i)=>makeOption(text,$("choices"),i,-1,n=>{
+        state.selectedChoice=n; $("choices").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===n)));
+        $("line").textContent=n===0 ? "Giorno mencatat respons itu dalam ledger Guild." : "“Setiap bejana menyimpan kisahnya sendiri,” jawab Giorno.";
+      }));
+      const vesselWrap=$("vessels"); vesselWrap.replaceChildren();
+      s.vessels.forEach(([name],i)=>makeOption(name,vesselWrap,i,0,n=>{
+        state.vessel=n; $("vesselCaption").textContent=s.vessels[n][0];
+        vesselWrap.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===n)));
+      }));
+      $("vesselCaption").textContent=s.vessels[0][0];
+      const profileWrap=$("profiles"); profileWrap.replaceChildren();
+      s.profiles.forEach(([name],i)=>makeOption(name,profileWrap,i,0,n=>{
+        state.profile=n; profileWrap.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===n))); setZone();
+      }));
+      setZone();
+      const existing=state.records[state.index];
+      $("result").classList.toggle("hidden",!existing);
+      $("retuneButton").classList.toggle("hidden",!existing);
+      $("nextButton").classList.toggle("hidden",!existing);
+      $("lockButton").disabled=Boolean(existing);
+      $("status").textContent=existing ? `Terkunci · ${existing.quality}` : "Siap dikunci";
+      if(existing) showResult(existing);
+      state.running=!existing; updateLedger();
+    }
+    function setZone() {
+      const [,,start,end]=stages[state.index].profiles[state.profile];
+      $("zone").style.left=`${start}%`; $("zone").style.width=`${end-start}%`;
+    }
+    function showResult(record) {
+      $("resultTitle").textContent=`${record.vessel} · ${record.profile}`;
+      $("resultText").textContent=`Resonansi +${record.points} · ${record.quality}. ${record.notes}`;
+    }
+    function brew() {
+      if(!state.running) return;
+      const s=stages[state.index], vessel=s.vessels[state.vessel], profile=s.profiles[state.profile];
+      const [,,start,end]=profile, center=(start+end)/2, distance=Math.abs(state.pos-center);
+      const inside=state.pos>=start && state.pos<=end;
+      const mult=distance<=5?1.15:inside?1:.78;
+      const quality=distance<=5?"Harmoni Sempurna":inside?"Presisi Guild":"Cukup Seimbang";
+      const pts=Math.round((72+(vessel[1][2]+vessel[1][3])*14)*mult+(state.selectedChoice>=0?12:0));
+      const previous=state.records[state.index]; if(previous) state.points-=previous.points;
+      const record={vessel:vessel[0],profile:profile[0],points:pts,quality,notes:s.notes,sca:Number((8.35+(mult-.78)*3.1).toFixed(2))};
+      state.records[state.index]=record; state.points+=pts;
+      state.metrics=vessel[1].map((v,i)=>Math.min(9.75,7.4+v+profile[3][i]+mult-.8+(state.selectedChoice>=0?.1:0)));
+      state.running=false; chime(inside?587:220); showResult(record); $("status").textContent=`Terkunci · ${quality}`;
+      $("result").classList.remove("hidden"); $("retuneButton").classList.remove("hidden"); $("nextButton").classList.remove("hidden");
+      $("nextButton").textContent=state.index<5?"Lanjut ke Babak Berikutnya →":"Tutup Buku Ekspedisi →";
+      $("lockButton").disabled=true; say(`${quality}: +${pts} Resonansi`); updateLedger();
+    }
+    function reset() {
+      state.index=0; state.selectedChoice=-1; state.vessel=0; state.profile=0; state.pos=12; state.direction=1;
+      state.records=[]; state.points=0; state.metrics=[0,0,0,0]; state.running=false;
+      $("intro").classList.remove("hidden"); $("game").classList.add("hidden"); $("finale").classList.add("hidden"); updateLedger();
+    }
+    function finish() {
+      $("game").classList.add("hidden"); $("finale").classList.remove("hidden");
+      $("finalRank").textContent=rank(state.points); $("finalScore").textContent=state.points;
+      $("finalCount").textContent=`${state.records.length}/6`;
+      $("finalAverage").textContent=(state.records.reduce((sum,r)=>sum+r.sca,0)/Math.max(1,state.records.length)).toFixed(2);
+      $("finalList").replaceChildren();
+      state.records.forEach((r,i)=>{const item=document.createElement("article");item.className="option";item.textContent=`${stages[i].tradition} · ${r.vessel} · +${r.points}`;$("finalList").appendChild(item);});
+    }
+    function openCodex() {
+      const wrap=$("codexEntries"); wrap.replaceChildren();
+      stages.forEach((s,i)=>{const card=document.createElement("article");card.className="option";const record=state.records[i];card.textContent=`${s.title} · ${record?`${record.vessel} · ${record.quality} · +${record.points}`:"Terkunci — selesaikan ekstraksi untuk membuka catatan."}`;wrap.appendChild(card);});
+      const modal=$("codexModal"); modal.classList.remove("hidden"); modal.setAttribute("aria-hidden","false"); $("closeCodex").focus();
+    }
+    function closeCodex() { $("codexModal").classList.add("hidden"); $("codexModal").setAttribute("aria-hidden","true"); $("codexButton").focus(); }
+    function start() { state.index=0; state.records=[]; state.points=0; state.metrics=[0,0,0,0]; $("intro").classList.add("hidden"); $("finale").classList.add("hidden"); $("game").classList.remove("hidden"); render(); }
+    $("startButton").addEventListener("click",start); $("replayButton").addEventListener("click",start); $("restartButton").addEventListener("click",reset);
+    $("lockButton").addEventListener("click",brew);
+    $("retuneButton").addEventListener("click",()=>{state.running=true;$("lockButton").disabled=false;$("nextButton").classList.add("hidden");$("status").textContent="Seduh ulang aktif";});
+    $("nextButton").addEventListener("click",()=>{if(state.index<5){state.index++;render();}else finish();});
+    $("codexButton").addEventListener("click",openCodex); $("introCodex").addEventListener("click",openCodex); $("finalCodex").addEventListener("click",openCodex); $("closeCodex").addEventListener("click",closeCodex);
+    $("codexModal").addEventListener("click",event=>{if(event.target===$("codexModal"))closeCodex();});
+    $("audioButton").addEventListener("click",event=>{state.audio=!state.audio;event.currentTarget.setAttribute("aria-pressed",String(state.audio));event.currentTarget.textContent=state.audio?"Audio: Aktif":"Audio: Mati";chime();});
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape" && !$("codexModal").classList.contains("hidden"))closeCodex();
+      if(event.code==="Space" && state.running && document.activeElement.tagName!=="BUTTON" && document.activeElement.tagName!=="INPUT"){event.preventDefault();brew();}
+    });
+    let last=0;
+    function animate(time) {
+      if(last && state.running) {
+        const dt=Math.min(.05,(time-last)/1000), speed=1;
+        state.pos+=state.direction*speed*42*dt;
+        if(state.pos>=96){state.pos=96;state.direction=-1;} else if(state.pos<=4){state.pos=4;state.direction=1;}
+        $("marker").style.left=`${state.pos}%`;
+      }
+      last=time; requestAnimationFrame(animate);
+    }
+    updateLedger(); requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
